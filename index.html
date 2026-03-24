@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Emas - Neo Brutalism</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Space Grotesk', sans-serif; 
+            background-color: #e2e8f0; 
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 20px 20px;
+            display: flex; 
+            justify-content: center; 
+            padding: 40px 20px;
+            margin: 0;
+            color: #000;
+        }
+
+        .card { 
+            background: #ffffff; 
+            padding: 30px; 
+            width: 100%; 
+            max-width: 500px; 
+            border: 4px solid #000;
+            border-radius: 0;
+            box-shadow: 12px 12px 0px #000;
+        }
+
+        h2 { 
+            text-align: center; 
+            margin-top: 0;
+            margin-bottom: 30px; 
+            font-weight: 700;
+            font-size: 1.8rem;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            background: #ffcc00;
+            display: inline-block;
+            padding: 10px 15px;
+            border: 3px solid #000;
+            box-shadow: 4px 4px 0px #000;
+            transform: rotate(-2deg);
+        }
+
+        .header-container {
+            text-align: center;
+        }
+
+        .section-box {
+            background: #f8fafc;
+            border: 3px solid #000;
+            padding: 15px;
+            margin-bottom: 25px;
+            box-shadow: 4px 4px 0px #000;
+            position: relative;
+        }
+
+        .section-title { 
+            position: absolute;
+            top: -15px;
+            left: 15px;
+            background: #000;
+            color: #fff;
+            padding: 4px 12px;
+            font-size: 0.8rem; 
+            font-weight: 700; 
+            text-transform: uppercase; 
+        }
+
+        /* Warna spesifik tiap section */
+        .section-box:nth-of-type(1) { background-color: #e0f2fe; } /* Biru muda */
+        .section-box:nth-of-type(2) { background-color: #fce7f3; } /* Pink muda */
+        .section-box:nth-of-type(3) { background-color: #dcfce7; } /* Hijau muda */
+
+        .input-group { margin-bottom: 15px; }
+        .input-group:last-child { margin-bottom: 0; }
+        
+        label { 
+            display: block; 
+            margin-bottom: 8px; 
+            font-weight: 600; 
+            font-size: 0.9em; 
+        }
+
+        input { 
+            width: 100%; 
+            padding: 12px; 
+            border: 3px solid #000; 
+            background: #fff;
+            box-sizing: border-box; 
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        input:focus { 
+            outline: none; 
+            background-color: #ffcc00; 
+            transform: translate(-2px, -2px);
+            box-shadow: 4px 4px 0px #000;
+        }
+
+        .result-container {
+            margin-top: 30px;
+            display: grid;
+            gap: 15px;
+        }
+
+        .result-box { 
+            padding: 15px; 
+            border: 3px solid #000; 
+            font-size: 1rem; 
+            font-weight: 600;
+            background: #fff;
+            box-shadow: 4px 4px 0px #000;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .result-box.highlight { 
+            background: #ffcc00; 
+            font-size: 1.2rem;
+        }
+
+        .result-label {
+            font-size: 0.8em;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            opacity: 0.8;
+        }
+
+        .highlight-value { 
+            font-weight: 700; 
+            font-size: 1.4em;
+        }
+
+        .small-text { 
+            font-size: 0.7em; 
+            display: block; 
+            margin-top: 8px; 
+            font-weight: 400;
+            border-top: 1px dashed #000;
+            padding-top: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="header-container">
+        <h2>Profit Emas</h2>
+    </div>
+    
+    <div class="section-box">
+        <div class="section-title">Data Awal</div>
+        <div class="input-group">
+            <label>Harga Beli Saat Invest (X)</label>
+            <input type="number" id="hargaBeliLama" placeholder="Misal: 2600000" oninput="hitungSemua()">
+        </div>
+        <div class="input-group">
+            <label>Modal Uang Anda (Rp)</label>
+            <input type="number" id="modalUang" placeholder="Misal: 10000000" oninput="hitungSemua()">
+        </div>
+    </div>
+
+    <div class="section-box">
+        <div class="section-title">Kondisi Pasar Saat Ini</div>
+        <div class="input-group">
+            <label>Harga Beli Terbaru</label>
+            <input type="number" id="hargaBeliSekarang" placeholder="Untuk hitung spread" oninput="hitungSemua()">
+        </div>
+        <div class="input-group">
+            <label>Harga Jual Terbaru</label>
+            <input type="number" id="hargaBuyback" placeholder="Untuk hitung spread" oninput="hitungSemua()">
+        </div>
+    </div>
+
+    <div class="section-box">
+        <div class="section-title">Goals</div>
+        <div class="input-group">
+            <label>Target Profit Bersih (%)</label>
+            <input type="number" id="target" placeholder="Misal: 20" oninput="hitungSemua()">
+        </div>
+    </div>
+
+    <div class="result-container">
+        <div class="result-box">
+            <span class="result-label">Spread Pasar & Emas Dimiliki</span>
+            <div>
+                Spread: <span id="resSpread" class="highlight-value">0</span>% <br>
+                Gram: <span id="resGram" class="highlight-value">0</span> g
+            </div>
+            <span class="small-text">Rumus Spread: ((Beli H.Ini - Buyback) / Beli H.Ini) * 100%</span>
+        </div>
+
+        <div class="result-box highlight">
+            <span class="result-label">Target Harga Jual (Y)</span>
+            <span id="resHargaJual" class="highlight-value">Rp 0</span>
+            <span class="small-text" style="border-top-color: rgba(0,0,0,0.3);">Y = X * (1 + spread% + target%)</span>
+        </div>
+
+        <div class="result-box highlight" style="background-color: #000; color: #fff; box-shadow: 6px 6px 0px #ffcc00;">
+            <span class="result-label" style="color: #ffcc00;">Estimasi Saldo Akhir</span>
+            <span id="resUangAkhir" class="highlight-value" style="color: #ffcc00;">Rp 0</span>
+        </div>
+    </div>
+</div>
+
+<script>
+    function formatRupiah(n) {
+        return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(n);
+    }
+
+    function hitungSemua() {
+        const X = parseFloat(document.getElementById('hargaBeliLama').value) || 0;
+        const modal = parseFloat(document.getElementById('modalUang').value) || 0;
+        const beliSkrg = parseFloat(document.getElementById('hargaBeliSekarang').value) || 0;
+        const buyback = parseFloat(document.getElementById('hargaBuyback').value) || 0;
+        const targetPersen = parseFloat(document.getElementById('target').value) || 0;
+
+        let spreadPersen = 0;
+        if (beliSkrg > 0 && buyback > 0) {
+            spreadPersen = ((beliSkrg - buyback) / beliSkrg) * 100;
+        }
+        document.getElementById('resSpread').innerText = spreadPersen.toFixed(2);
+
+        let gram = 0;
+        if (X > 0) gram = modal / X;
+        document.getElementById('resGram').innerText = gram.toLocaleString('id-ID', { minimumFractionDigits: 4, maximumFractionDigits: 6 });
+
+        const spreadDesimal = spreadPersen / 100;
+        const targetDesimal = targetPersen / 100;
+        const Y = X * (1 + spreadDesimal + targetDesimal);
+        document.getElementById('resHargaJual').innerText = formatRupiah(Y);
+
+        const totalUang = gram * Y;
+        document.getElementById('resUangAkhir').innerText = formatRupiah(totalUang);
+    }
+</script>
+
+</body>
+</html>
